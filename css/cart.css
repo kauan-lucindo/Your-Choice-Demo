@@ -1,0 +1,43 @@
+.table-cart{
+
+    border-collapse:inherit;
+
+}
+
+.box-align{
+
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    margin: 30px 0px;
+    gap: 20px;
+
+
+}
+
+.btn-comprar-cart-box{
+
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    text-align: end;
+
+}
+
+.btn-comprar{
+
+    border: none;
+    background-color: #B445FE;
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: #fff;
+
+}
+
+.btn-comprar:hover{
+
+    background-color: #a12eed;
+    transition: 0.2s ease;
+    transform: translateY(-2px);
+
+}

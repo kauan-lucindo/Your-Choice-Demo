@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Your Choice</title>
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+        crossorigin="anonymous" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="img-your-choice/icon-site-3_resized.ico">
+    <link rel="stylesheet" href="css/media.css/acount-media.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/accountPage.css">
+    <link rel="stylesheet" href="css/modal.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img id="logo-navbar" src="img-your-choice/logo_your_choice_sf.png" width="125px">
+                </a>
+            </div>
+
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Produtos</a></li>
+                    <li><a href="about-us.html">Sobre nós</a></li>
+                    <li><a href="contact.html">Contato</a></li>
+                </ul>
+            </nav>
+
+            <img src="img-your-choice/menu.png" class="menu-icon" onclick="menutoggle()">
+            <a href="cart.html">
+                <img class="cart" src="img-your-choice/cart.png" width="30">
+            </a>
+        </div>
+    </div>
+
+    <!-- ACCOUNT PAGE -->
+    <div class="account-page">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-2">
+                    <img src="img-your-choice/logo_your_choice_sf.png" width="100%">
+                </div>
+
+                <div class="col-2">
+                    <div class="form-container">
+
+                        <div class="form-btn">
+                            <span onclick="register()">Registrar</span>
+                            <span onclick="login()">Login</span>
+                            <hr id="Indicator">
+                        </div>
+
+                        <div class="aling-form">
+
+                            <!-- LOGIN -->
+                            <form id="RegForm">
+                                <input type="text" placeholder="Email" required>
+                                <input id="password" type="password" placeholder="Senha" required>
+
+                                <button type="button" class="btn-register" onclick="abrirModal()">
+                                    Login
+                                </button>
+                            </form>
+
+                            <!-- REGISTRO -->
+                            <form id="LoginForm" onsubmit="return validarForm()">
+                                <input type="text" placeholder="Usuário" required>
+                                <input type="email" placeholder="Email" required>
+                                <input id="passwordForm" type="password" placeholder="Senha" required>
+                                <input id="passwordConfirm" type="password" placeholder="Confirme a senha" required>
+
+                                <button type="submit" class="btn-register">
+                                    Registrar
+                                </button>
+
+                                <div id="erros" style="display:none;">
+                                    <span>Erro: As senhas não coincidem!</span>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="container">
+            <div class="row row-footer">
+
+                <div class="footer-col-2">
+                    <img class="logo-footer" src="img-your-choice/logo-your_choice.png">
+                    <p>Sua experiência de <strong>personalização</strong>.</p>
+                </div>
+
+                <div class="footer-col-3">
+                    <h3>Nos siga</h3>
+                    <ul>
+                        <li><a href="#">Whatsapp</a></li>
+                        <li><a target="_blank" href="https://www.instagram.com/_yourchoicestore/">Instagram</a></li>
+                    </ul>
+                </div>
+
+            </div>
+            <hr>
+            <p class="Copyright">Copyright 2025 - Your Choice store</p>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="demoModal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>⚠️ Aviso</h2>
+            <p>
+                Esta é apenas uma demonstração.<br><br>
+                O sistema de login não está conectado a um banco de dados.
+            </p>
+            <button onclick="fecharModal()" class="btn-modal">Entendi</button>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script>
+        function abrirModal() {
+            document.getElementById("demoModal").style.display = "flex";
+        }
+
+        function fecharModal() {
+            document.getElementById("demoModal").style.display = "none";
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById("demoModal");
+            if (event.target === modal) fecharModal();
+        }
+
+        // MENU
+        var MenuItems = document.getElementById("MenuItems");
+        MenuItems.style.maxHeight = "0px";
+
+        function menutoggle() {
+            MenuItems.style.maxHeight =
+                MenuItems.style.maxHeight === "0px" ? "200px" : "0px";
+        }
+
+        // FORM TOGGLE
+        var LoginForm = document.getElementById("LoginForm");
+        var RegForm = document.getElementById("RegForm");
+        var Indicator = document.getElementById("Indicator");
+
+        function login() {
+            RegForm.style.transform = "translateX(0px)";
+            LoginForm.style.transform = "translateX(0px)";
+            Indicator.style.transform = "translateX(100px)";
+        }
+
+        function register() {
+            RegForm.style.transform = "translateX(300px)";
+            LoginForm.style.transform = "translateX(300px)";
+            Indicator.style.transform = "translateX(0px)";
+        }
+
+        // VALIDAR SENHA
+        function validarForm() {
+            const senha = document.getElementById("passwordForm").value;
+            const senhaConfirm = document.getElementById("passwordConfirm").value;
+            const erro = document.getElementById("erros");
+
+            if (senha !== senhaConfirm) {
+                erro.style.display = "block";
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>
